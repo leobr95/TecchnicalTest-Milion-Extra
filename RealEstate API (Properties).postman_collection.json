@@ -1,0 +1,263 @@
+{
+	"info": {
+		"_postman_id": "8cd1f772-b81e-4252-83ac-e535e6ad7506",
+		"name": "RealEstate API (Properties)",
+		"description": "Colección para probar el API de propiedades (listado, filtros, paginación y detalle).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29765330"
+	},
+	"item": [
+		{
+			"name": "Properties",
+			"item": [
+				{
+					"name": "List: All (default page)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('200 OK', () => pm.response.code === 200);",
+									"pm.test('JSON', () => (pm.response.headers.get('Content-Type')||'').includes('application/json'));",
+									"const body = pm.response.json();",
+									"pm.test('Tiene paginación', () => body && typeof body.page === 'number' && typeof body.pageSize === 'number');",
+									"pm.test('Items es array', () => Array.isArray(body.items));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/properties",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"properties"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List: By name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('200 OK', () => pm.response.code === 200);",
+									"const body = pm.response.json();",
+									"pm.test('Filtrado por name', () => (body.items||[]).every(x => (x.name||'').toLowerCase().includes('sunny')));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/properties?name=Sunny",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"properties"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "Sunny"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List: By address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('200 OK', () => pm.response.code === 200);",
+									"const body = pm.response.json();",
+									"pm.test('Filtrado por address', () => (body.items||[]).every(x => (x.addressProperty||'').toLowerCase().includes('cali')));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/properties?address=Cali",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"properties"
+							],
+							"query": [
+								{
+									"key": "address",
+									"value": "Cali"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List: By price range",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('200 OK', () => pm.response.code === 200);",
+									"const body = pm.response.json();",
+									"pm.test('Rango de precio', () => (body.items||[]).every(x => x.priceProperty >= 90000 && x.priceProperty <= 200000));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/properties?minPrice=90000&maxPrice=200000",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"properties"
+							],
+							"query": [
+								{
+									"key": "minPrice",
+									"value": "90000"
+								},
+								{
+									"key": "maxPrice",
+									"value": "200000"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List: Page 2 (pageSize=12) + set {{propertyId}}",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('200 OK', () => pm.response.code === 200);",
+									"const body = pm.response.json();",
+									"if (body.items && body.items.length) {",
+									"  pm.collectionVariables.set('propertyId', body.items[0].id);",
+									"  console.log('propertyId set:', body.items[0].id);",
+									"} else {",
+									"  console.warn('No hay items para setear propertyId');",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/properties?page=2&pageSize=12",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"properties"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2"
+								},
+								{
+									"key": "pageSize",
+									"value": "12"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Detail: By {{propertyId}}",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"if (!pm.collectionVariables.get('propertyId')) {",
+									"  throw new Error('Falta variable propertyId. Ejecuta antes: List Page 2 (set {{propertyId}})');",
+									"}"
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('200 OK', () => pm.response.code === 200);",
+									"const p = pm.response.json();",
+									"pm.test('Tiene campos clave', () => p && p.id && p.name && p.addressProperty && typeof p.priceProperty === 'number');"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/properties/{{propertyId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"properties",
+								"{{propertyId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5107"
+		},
+		{
+			"key": "propertyId",
+			"value": "PRO-1001"
+		}
+	]
+}

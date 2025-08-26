@@ -1,0 +1,51 @@
+[
+  {
+    "IdProperty": "PRO-1001",
+    "Name": "Sunny Apartment",
+    "Address": "Calle 1 #2-3, Cali",
+    "Price": 185000,
+    "CodeInternal": "INT-01",
+    "Year": 2021,
+    "IdOwner": "OWN-1001",
+    "Images": [
+      { "IdPropertyImage": "IMG-1", "IdProperty": "PRO-1001", "File": "https://picsum.photos/seed/apt1/640/360", "Enabled": true },
+      { "IdPropertyImage": "IMG-2", "IdProperty": "PRO-1001", "File": "https://picsum.photos/seed/apt1b/640/360", "Enabled": false }
+    ]
+  },
+  {
+    "IdProperty": "PRO-1002",
+    "Name": "Cozy Studio",
+    "Address": "Cra 10 #20-30, Bogotá",
+    "Price": 98000,
+    "CodeInternal": "INT-02",
+    "Year": 2020,
+    "IdOwner": "OWN-1002",
+    "Images": [
+      { "IdPropertyImage": "IMG-3", "IdProperty": "PRO-1002", "File": "https://picsum.photos/seed/apt2/640/360", "Enabled": true }
+    ]
+  },
+  {
+    "IdProperty": "PRO-1003",
+    "Name": "Modern Loft",
+    "Address": "Av 80 #30-40, Medellín",
+    "Price": 240000,
+    "CodeInternal": "INT-03",
+    "Year": 2022,
+    "IdOwner": "OWN-1003",
+    "Images": [
+      { "IdPropertyImage": "IMG-4", "IdProperty": "PRO-1003", "File": "https://picsum.photos/seed/apt3/640/360", "Enabled": true }
+    ]
+  },
+  {
+    "IdProperty": "PRO-1004",
+    "Name": "Family House",
+    "Address": "Calle 50 #7-25, Barranquilla",
+    "Price": 320000,
+    "CodeInternal": "INT-04",
+    "Year": 2019,
+    "IdOwner": "OWN-1001",
+    "Images": [
+      { "IdPropertyImage": "IMG-5", "IdProperty": "PRO-1004", "File": "https://picsum.photos/seed/apt4/640/360", "Enabled": true }
+    ]
+  }
+]
